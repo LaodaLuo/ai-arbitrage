@@ -1,0 +1,13 @@
+# 开发环境配置
+app:
+  environment: "development"
+
+trading:
+  # 开发环境使用更宽松的阈值
+  long_threshold: 5.0
+  short_threshold: 5.0
+  detection_interval: 0.1    # 100ms 检测间隔
+
+logging:
+  level: "DEBUG"
+  format: "text"  # 开发环境使用文本格式，更易读

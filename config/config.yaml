@@ -1,0 +1,64 @@
+app:
+  name: "ai-arbitrage"
+  version: "1.0.0"
+  environment: "production"
+
+trading:
+  symbol: "BTC"
+  maker_exchange: "edgex"
+  taker_exchange: "lighter"
+
+  # 阈值配置
+  long_threshold: 10.0        # 做多阈值 (USD)
+  short_threshold: 10.0       # 做空阈值 (USD)
+  min_size: 0.001             # 最小交易量
+  min_profit_pct: 0.1         # 最小收益百分比
+
+  # 性能配置
+  detection_interval: 0.05    # 50ms 检测间隔
+
+exchanges:
+  edgex:
+    # API URLs 从环境变量加载
+    # api_url: ${EDGEX_BASE_URL}
+    # ws_url: ${EDGEX_WS_URL}
+    timeout: 30
+    max_retries: 3
+    rate_limit: 100
+    rate_burst: 150
+
+    # WebSocket 重连配置
+    reconnect_delay: 1.0
+    max_reconnect_delay: 60.0
+    max_reconnect_attempts: 10
+
+  lighter:
+    # API URLs 从环境变量加载
+    # api_url: ${LIGHTER_BASE_URL}
+    # ws_url: ${LIGHTER_WS_URL}
+    timeout: 30
+    max_retries: 3
+    rate_limit: 100
+    rate_burst: 150
+
+    # WebSocket 重连配置
+    reconnect_delay: 1.0
+    max_reconnect_delay: 60.0
+    max_reconnect_attempts: 10
+
+storage:
+  type: "csv"
+  data_dir: "./data/opportunities"
+
+monitoring:
+  enabled: true
+  prometheus_port: 9090
+  health_check_port: 8080
+  health_check_interval: 10
+
+logging:
+  level: "INFO"
+  format: "json"
+  file: "./data/logs/app.log"
+  rotation: "daily"
+  retention_days: 30

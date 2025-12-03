@@ -1,0 +1,21 @@
+[Unit]
+Description=AI-Arbitrage Service
+After=network.target
+
+[Service]
+Type=simple
+User=your_username
+Group=your_group
+WorkingDirectory=/home/your_username/projects/ai-arbitrage
+Environment="PATH=/home/your_username/projects/ai-arbitrage/venv/bin"
+Environment="PYTHONPATH=/home/your_username/projects/ai-arbitrage"
+Environment="APP_ENV=production"
+EnvironmentFile=/home/your_username/projects/ai-arbitrage/.env
+ExecStart=/home/your_username/projects/ai-arbitrage/venv/bin/python3 -m src.main
+Restart=on-failure
+RestartSec=10s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
